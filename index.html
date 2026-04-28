@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premier Academia</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --vermelho: #cc0000; --amarelo: #f5a800; --preto: #0a0a0a; --cinza: #f5f5f5; --texto: #222; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--texto); overflow-x: hidden; }
+
+    .demo-banner { background: var(--vermelho); color: white; text-align: center; padding: 10px; font-size: 13px; font-weight: bold; }
+
+    header { background: var(--preto); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+    .logo h1 { color: white; font-size: 22px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    .logo h1 span { color: var(--vermelho); }
+    .logo p { color: #aaa; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+    nav a { color: white; text-decoration: none; margin-left: 24px; font-size: 14px; font-weight: 600; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+    nav a:hover { color: var(--vermelho); }
+    .btn-header { background: var(--vermelho); color: white !important; padding: 10px 24px; border-radius: 4px; font-weight: bold; }
+    .btn-header:hover { background: #aa0000 !important; }
+
+    .hero { background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #2d0000 100%); color: white; padding: 100px 40px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 80% 50%, rgba(204,0,0,0.2) 0%, transparent 60%); pointer-events: none; }
+    .hero-badge { background: var(--vermelho); color: white; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 4px; display: inline-block; margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase; }
+    .hero-texto { max-width: 550px; position: relative; z-index: 1; }
+    .hero-texto h2 { font-size: 58px; line-height: 1.1; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; }
+    .hero-texto h2 span { color: var(--vermelho); }
+    .hero-texto p { font-size: 18px; opacity: 0.85; margin-bottom: 40px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--vermelho); color: white; padding: 16px 36px; border-radius: 4px; font-size: 16px; font-weight: bold; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-primary:hover { background: #aa0000; transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: white; padding: 16px 36px; border-radius: 4px; font-size: 16px; font-weight: bold; text-decoration: none; border: 2px solid var(--amarelo); transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-secondary:hover { background: var(--amarelo); color: var(--preto); }
+
+    .hero-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(204,0,0,0.4); border-radius: 8px; padding: 30px; color: white; width: 300px; position: relative; z-index: 1; }
+    .hero-card h3 { color: var(--amarelo); font-size: 16px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+    .hero-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .hero-item:last-child { border-bottom: none; }
+    .hero-item .emoji { font-size: 24px; }
+    .hero-item strong { color: white; display: block; font-size: 14px; }
+    .hero-item p { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+    .numeros { background: var(--vermelho); padding: 60px 40px; display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; text-align: center; color: white; }
+    .numero h3 { font-size: 52px; font-weight: 900; }
+    .numero p { font-size: 14px; margin-top: 4px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; }
+
+    .secao { padding: 100px 40px; text-align: center; }
+    .secao.cinza { background: var(--cinza); }
+    .secao.preto { background: var(--preto); color: white; }
+    .secao-titulo { margin-bottom: 60px; }
+    .secao-titulo h2 { font-size: 40px; margin-bottom: 12px; font-weight: 900; text-transform: uppercase; color: var(--preto); }
+    .secao-titulo h2 span { color: var(--vermelho); }
+    .secao.preto .secao-titulo h2 { color: white; }
+    .secao-titulo p { font-size: 17px; color: #636e72; max-width: 600px; margin: 0 auto; }
+    .secao.preto .secao-titulo p { color: #aaa; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .card { background: white; padding: 40px 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; text-align: left; border-top: 4px solid var(--vermelho); }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(204,0,0,0.15); }
+    .card-icon { width: 60px; height: 60px; background: linear-gradient(135deg, var(--vermelho), #aa0000); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; }
+    .card h3 { font-size: 18px; margin-bottom: 12px; font-weight: 800; text-transform: uppercase; }
+    .card p { color: #636e72; line-height: 1.7; font-size: 15px; }
+
+    .planos-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .plano { background: #111; padding: 36px 28px; border-radius: 8px; width: 260px; border: 2px solid #333; transition: all 0.3s; text-align: left; position: relative; }
+    .plano:hover { border-color: var(--vermelho); transform: translateY(-4px); }
+    .plano.destaque { border-color: var(--amarelo); background: #1a1000; }
+    .plano.black { border-color: #444; background: #0a0a0a; }
+    .plano-badge { font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 4px; display: inline-block; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .plano-badge.vermelho { background: var(--vermelho); color: white; }
+    .plano-badge.amarelo { background: var(--amarelo); color: var(--preto); }
+    .plano-badge.black { background: #333; color: white; }
+    .plano h3 { font-size: 22px; color: white; margin-bottom: 8px; font-weight: 900; text-transform: uppercase; }
+    .plano .preco-pix { font-size: 42px; font-weight: 900; color: var(--amarelo); margin: 12px 0 4px; }
+    .plano .preco-pix span { font-size: 16px; color: #aaa; }
+    .plano .preco-cartao { font-size: 14px; color: #aaa; margin-bottom: 20px; }
+    .plano ul { list-style: none; margin-bottom: 24px; }
+    .plano ul li { padding: 8px 0; color: #ccc; border-bottom: 1px solid #333; font-size: 14px; }
+    .plano ul li::before { content: "✓ "; color: var(--vermelho); font-weight: bold; }
+    .plano.destaque ul li::before { color: var(--amarelo); }
+    .btn-plano { background: var(--vermelho); color: white; padding: 14px; border: none; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; text-align: center; display: block; text-decoration: none; transition: background 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-plano:hover { background: #aa0000; }
+    .btn-plano.amarelo { background: var(--amarelo); color: var(--preto); }
+    .btn-plano.amarelo:hover { background: #d49000; }
+
+    .horarios-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .horario-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(204,0,0,0.3); border-radius: 8px; padding: 30px 50px; text-align: center; }
+    .horario-card h3 { font-size: 16px; color: var(--amarelo); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+    .horario-card p { font-size: 24px; font-weight: bold; color: white; }
+
+    .depoimentos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .depoimento { background: white; padding: 30px; border-radius: 8px; text-align: left; border-left: 4px solid var(--vermelho); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .estrelas { color: var(--amarelo); font-size: 18px; margin-bottom: 12px; }
+    .depoimento p { color: #636e72; line-height: 1.7; font-size: 15px; margin-bottom: 20px; }
+    .autor { display: flex; align-items: center; gap: 12px; }
+    .autor-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--vermelho); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px; }
+    .autor-info strong { display: block; font-size: 15px; }
+    .autor-info span { font-size: 13px; color: #636e72; }
+
+    .form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form input, .form select { padding: 16px 20px; border: 2px solid #333; border-radius: 4px; font-size: 15px; outline: none; background: rgba(255,255,255,0.05); color: white; font-family: inherit; }
+    .form input::placeholder { color: #666; }
+    .form input:focus, .form select:focus { border-color: var(--vermelho); }
+    .form select option { background: #111; color: white; }
+    .btn-enviar { background: var(--vermelho); color: white; padding: 18px; border: none; border-radius: 4px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px; }
+    .btn-enviar:hover { background: #aa0000; transform: translateY(-2px); }
+
+    footer { background: #000; color: white; padding: 60px 40px 30px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { font-size: 14px; margin-bottom: 20px; color: var(--vermelho); text-transform: uppercase; letter-spacing: 2px; font-weight: 900; }
+    .footer-col p, .footer-col a { font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none; display: block; margin-bottom: 10px; line-height: 1.7; }
+    .footer-col a:hover { color: var(--vermelho); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; text-align: center; color: rgba(255,255,255,0.4); font-size: 13px; }
+    .footer-bottom span { color: var(--vermelho); }
+
+    .whatsapp-fixo { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; z-index: 999; transition: transform 0.3s; }
+    .whatsapp-fixo:hover { transform: scale(1.1); }
+
+    .animar { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .animar.visivel { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner">🏋️ Esta é uma demonstração do site para a Premier Academia</div>
+
+  <header>
+    <div class="logo">
+      <h1><span>Premier</span> Academia</h1>
+      <p>Seja Premier • Seja Diferente</p>
+    </div>
+    <nav>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#planos">Planos</a>
+      <a href="#horarios">Horários</a>
+      <a href="#contato" class="btn-header">Matricule-se</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-texto animar">
+      <div class="hero-badge">🔥 Planos a partir de R$ 70/mês</div>
+      <h2>Seja <span>Premier</span>,<br>seja diferente</h2>
+      <p>A academia completa de Teresina. Equipamentos modernos, instrutores qualificados e planos que cabem no seu bolso. Avaliação física GRÁTIS!</p>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-primary">Quero me matricular! 💪</a>
+        <a href="#planos" class="btn-secondary">Ver planos</a>
+      </div>
+    </div>
+    <div class="hero-card animar">
+      <h3>⭐ Por que ser Premier?</h3>
+      <div class="hero-item"><span class="emoji">🏋️</span><div><strong>Equipamentos modernos</strong><p>Estrutura completa para seu treino</p></div></div>
+      <div class="hero-item"><span class="emoji">📊</span><div><strong>Avaliação física grátis</strong><p>Bio impedância inclusa nos planos</p></div></div>
+      <div class="hero-item"><span class="emoji">🕐</span><div><strong>06h às 22h</strong><p>Segunda a Sexta</p></div></div>
+      <div class="hero-item"><span class="emoji">💳</span><div><strong>Planos acessíveis</strong><p>A partir de R$ 70/mês</p></div></div>
+    </div>
+  </section>
+
+  <div class="numeros">
+    <div class="numero animar"><h3 data-meta="2000">0</h3><p>Alunos ativos</p></div>
+    <div class="numero animar"><h3 data-meta="10">0</h3><p>Anos de experiência</p></div>
+    <div class="numero animar"><h3 data-meta="20">0</h3><p>Instrutores</p></div>
+    <div class="numero animar"><h3 data-meta="98">0</h3><p>% de satisfação</p></div>
+  </div>
+
+  <section class="secao cinza" id="beneficios">
+    <div class="secao-titulo animar">
+      <h2>Por que escolher a <span>Premier?</span></h2>
+      <p>Tudo que você precisa para atingir seus objetivos em um só lugar</p>
+    </div>
+    <div class="cards">
+      <div class="card animar"><div class="card-icon">🏋️</div><h3>Equipamentos Modernos</h3><p>Aparelhos de última geração para o seu treino ser mais eficiente, seguro e com resultados rápidos.</p></div>
+      <div class="card animar"><div class="card-icon">📊</div><h3>Avaliação Bio Impedância</h3><p>Avaliação física completa com bio impedância inclusa nos planos para acompanhar sua evolução.</p></div>
+      <div class="card animar"><div class="card-icon">👨‍🏫</div><h3>Instrutores Qualificados</h3><p>Profissionais certificados prontos para te guiar em cada treino com segurança e dedicação.</p></div>
+      <div class="card animar"><div class="card-icon">🕐</div><h3>Amplo Horário</h3><p>Abrimos às 06h e fechamos às 22h de segunda a sexta. Treine no horário que for melhor para você!</p></div>
+    </div>
+  </section>
+
+  <section class="secao preto" id="planos">
+    <div class="secao-titulo animar">
+      <h2>🔥 Planos <span style="color:var(--amarelo)">Promocionais</span></h2>
+      <p>Treine mais pagando menos! Escolha o plano ideal para você</p>
+    </div>
+    <div class="planos-grid">
+
+      <div class="plano animar">
+        <div class="plano-badge vermelho">Mensal</div>
+        <h3>Plano Mensal</h3>
+        <div class="preco-pix">R$80<span>/mês</span></div>
+        <div class="preco-cartao">PIX ou espécie</div>
+        <ul>
+          <li>Acesso livre à academia</li>
+          <li>Todos os equipamentos</li>
+          <li>Avaliação física grátis</li>
+          <li>Instrutores qualificados</li>
+        </ul>
+        <a href="#contato" class="btn-plano">Assinar agora</a>
+      </div>
+
+      <div class="plano animar">
+        <div class="plano-badge vermelho">Trimestral</div>
+        <h3>Plano Trimestral</h3>
+        <div class="preco-pix">R$75<span>/mês</span></div>
+        <div class="preco-cartao">R$ 210 PIX • R$ 220 cartão até 3x</div>
+        <ul>
+          <li>3 meses de acesso livre</li>
+          <li>Todos os equipamentos</li>
+          <li>Avaliação com bio impedância</li>
+          <li>Instrutores qualificados</li>
+        </ul>
+        <a href="#contato" class="btn-plano">Assinar agora</a>
+      </div>
+
+      <div class="plano destaque animar">
+        <div class="plano-badge amarelo">⭐ Mais popular</div>
+        <h3>Plano Semestral</h3>
+        <div class="preco-pix">R$70<span>/mês</span></div>
+        <div class="preco-cartao">R$ 390 PIX • R$ 420 cartão até 6x</div>
+        <ul>
+          <li>6 meses de acesso livre</li>
+          <li>Todos os equipamentos</li>
+          <li>2x avaliação bio impedância</li>
+          <li>Instrutores qualificados</li>
+        </ul>
+        <a href="#contato" class="btn-plano amarelo">Assinar agora</a>
+      </div>
+
+      <div class="plano black animar">
+        <div class="plano-badge black">🏆 Anual Black</div>
+        <h3>Plano Anual Black</h3>
+        <div class="preco-pix">R$1.100<span> PIX</span></div>
+        <div class="preco-cartao">R$ 1.242 cartão até 10x</div>
+        <ul>
+          <li>12 meses de acesso livre</li>
+          <li>3x avaliação bio impedância</li>
+          <li>Camisa personalizada</li>
+          <li>Coqueteleira personalizada</li>
+          <li>Creatina Max 300g</li>
+          <li>1 Par de luva</li>
+        </ul>
+        <a href="#contato" class="btn-plano">Quero o Black!</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="secao preto" id="horarios">
+    <div class="secao-titulo animar">
+      <h2>⏰ Horário de <span style="color:var(--vermelho)">Funcionamento</span></h2>
+    </div>
+    <div class="horarios-grid">
+      <div class="horario-card animar"><h3>Segunda a Sexta</h3><p>06:00 às 22:00</p></div>
+      <div class="horario-card animar"><h3>Sábado</h3><p>07:00 às 11:00</p></div>
+      <div class="horario-card animar"><h3>Domingo</h3><p>Fechado</p></div>
+    </div>
+  </section>
+
+  <section class="secao cinza">
+    <div class="secao-titulo animar">
+      <h2>O que nossos <span style="color:var(--vermelho)">alunos dizem</span></h2>
+      <p>Histórias reais de transformação e resultados</p>
+    </div>
+    <div class="depoimentos-grid">
+      <div class="depoimento animar">
+        <div class="estrelas">★★★★★</div>
+        <p>Melhor academia de Teresina! Equipamentos de qualidade, instrutores atenciosos e preços justos. Já indiquei para toda a família!</p>
+        <div class="autor"><div class="autor-avatar">R</div><div class="autor-info"><strong>Ricardo Silva</strong><span>Aluno há 8 meses</span></div></div>
+      </div>
+      <div class="depoimento animar">
+        <div class="estrelas">★★★★★</div>
+        <p>Fiz o plano semestral e valeu cada centavo! Perdi 15kg em 5 meses com o acompanhamento dos instrutores. Premier é Premier!</p>
+        <div class="autor"><div class="autor-avatar">J</div><div class="autor-info"><strong>Juliana Costa</strong><span>Aluna há 5 meses</span></div></div>
+      </div>
+      <div class="depoimento animar">
+        <div class="estrelas">★★★★★</div>
+        <p>O plano Anual Black é incrível! Veio com camisa, coqueteleira e creatina. Ambiente motivador e estrutura completa. Recomendo!</p>
+        <div class="autor"><div class="autor-avatar">M</div><div class="autor-info"><strong>Marcos Oliveira</strong><span>Aluno há 1 ano</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao preto" id="contato">
+    <div class="secao-titulo animar">
+      <h2>Comece hoje mesmo! 🔥</h2>
+      <p>Preencha e entraremos em contato pelo WhatsApp em menos de 24h</p>
+    </div>
+    <div class="form animar">
+      <div class="form-row">
+        <input type="text" id="nome" placeholder="Seu nome completo">
+        <input type="tel" id="tel" placeholder="Seu WhatsApp">
+      </div>
+      <select id="plano">
+        <option>Escolha seu plano</option>
+        <option>Mensal - R$80</option>
+        <option>Trimestral - R$75/mês (R$210 PIX)</option>
+        <option>Semestral - R$70/mês (R$390 PIX)</option>
+        <option>Anual Black - R$1.100 PIX</option>
+      </select>
+      <select id="horario">
+        <option>Melhor horário para treinar</option>
+        <option>Manhã (6h às 12h)</option>
+        <option>Tarde (12h às 17h)</option>
+        <option>Noite (17h às 22h)</option>
+      </select>
+      <button class="btn-enviar" onclick="enviar()">Quero minha vaga! 💪</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Premier Academia</h4>
+        <p>Transformando corpos e vidas com dedicação, estrutura e profissionalismo em Teresina.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Planos</h4>
+        <a href="#planos">Mensal - R$80</a>
+        <a href="#planos">Trimestral - R$75/mês</a>
+        <a href="#planos">Semestral - R$70/mês</a>
+        <a href="#planos">Anual Black - R$1.100</a>
+      </div>
+      <div class="footer-col">
+        <h4>Horários</h4>
+        <p>Seg a Sex: 06h às 22h</p>
+        <p>Sábado: 07h às 11h</p>
+        <p>Domingo: Fechado</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>📞 (86) 9461-4446</p>
+        <p>📧 sejapremier@hotmail.com</p>
+        <p>📍 Av. Miguel Rosa, 5460 Vermelha - Teresina/PI</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>Premier Academia</span> — Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5586994614446" target="_blank" class="whatsapp-fixo">💬</a>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visivel'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animar').forEach(el => observer.observe(el));
+
+    function animarContador(el) {
+      const meta = parseInt(el.getAttribute('data-meta'));
+      let atual = 0;
+      const timer = setInterval(() => {
+        atual += meta / 60;
+        if (atual >= meta) { atual = meta; clearInterval(timer); }
+        el.textContent = Math.floor(atual).toLocaleString('pt-BR');
+      }, 30);
+    }
+
+    const contadorObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { animarContador(entry.target); contadorObserver.unobserve(entry.target); }
+      });
+    });
+    document.querySelectorAll('[data-meta]').forEach(el => contadorObserver.observe(el));
+
+    function enviar() {
+      const nome = document.getElementById("nome").value;
+      const tel = document.getElementById("tel").value;
+      const plano = document.getElementById("plano").value;
+      const horario = document.getElementById("horario").value;
+      if (!nome || !tel || plano === "Escolha seu plano" || horario === "Melhor horário para treinar") {
+        alert("Por favor, preencha todos os campos!");
+        return;
+      }
+      const mensagem = `Olá! Me chamo ${nome} e tenho interesse no plano ${plano}. Prefiro treinar no período da ${horario}. Meu WhatsApp é ${tel}.`;
+      window.open(`https://wa.me/5586994614446?text=${encodeURIComponent(mensagem)}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
